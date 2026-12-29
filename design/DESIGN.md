@@ -30,3 +30,12 @@ Barlow, a typeface related to road signs and plates. The files are inside the pr
 - Each home section has its own layout and answers 1 question.
 - Plain words, digits for numbers, buttons say what happens.
 - No reviews, counts or claims that cannot be checked.
+
+## Draft 2: made to sell
+- Every place that shows a product has a price and a way to buy it. Products with options open a small choice window, so nobody has to leave the page.
+- The set builder is the way to a bigger order. It stays yellow, because it is about your make.
+- After adding, the cart panel opens with 2 matching items and the checkout button.
+- Product page order: what it does, price, options, button, arrival date, returns, set, details.
+- On phones: search is always visible at the top, the buy button stays in reach, filters open full screen with a "Show products" button, and the menu shows photos.
+- Movement: the menu and cart slide in for 200 ms, and the lift on hover. Nothing else.
+- No countdowns, false stock warnings, invented discounts or reviews.

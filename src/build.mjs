@@ -58,7 +58,8 @@ cpSync(join(here, 'assets'), join(out, 'assets'), { recursive: true });
 
 // Small product index used by search, filters, the cart and the make picker.
 const T = types.map(t => t.k);
-const idx = products.map(p => [p.id, p.slug, p.sn, T.indexOf(p.t), p.makes, p.p, p.pmax, D.inStock(p) ? 1 : 0, p.im[0], p.fin, p.lea, p.vars.length ? 1 : 0]);
+const idx = products.map(p => [p.id, p.slug, p.sn, T.indexOf(p.t), p.makes, p.p, p.pmax, D.inStock(p) ? 1 : 0, p.im[0], p.fin, p.lea, p.vars.length ? 1 : 0, D.fact(p)]);
+const vars = {}; for (const p of products) if (p.vars.length) vars[p.id] = D.sortVars(p).map(v => [v.id, D.vlabel(v), v.p, v.s ? 1 : 0, v.i || p.im[0]]);
 const cuts = {}; for (const [m, r] of Object.entries(D.sets)) for (const id of Object.values(r)) { const i = D.byId.get(id).im[0]; if (D.cutSize[i]) cuts[i] = D.cutSize[i]; }
-writeFileSync(join(out, 'assets/js/catalog.js'), `window.CAT=${JSON.stringify({ t: types.map(t => [t.k, t.n, t.page]), m: makes.map(m => [m.s, m.n, m.c, m.g]), p: idx, sets: D.sets, cuts, delivery: site.delivery })};`);
+writeFileSync(join(out, 'assets/js/catalog.js'), `window.CAT=${JSON.stringify({ t: types.map(t => [t.k, t.n, t.page]), m: makes.map(m => [m.s, m.n, m.c, m.g]), p: idx, sets: D.sets, cuts, vars, pop: D.popular, delivery: site.delivery })};`);
 console.log(`${pages.length + 1} pages written to ${out}. Links in live text that point nowhere: ${deadLinks.size}`);
