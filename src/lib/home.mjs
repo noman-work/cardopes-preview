@@ -8,6 +8,7 @@ const finishes = make => {
   return ORDER.filter(f => seen[f]).map(f => [f, seen[f]]);
 };
 const big = (id, alt) => `<img src="${asset(`img/p/${id}.webp`)}" alt="${esc(alt)}" width="720" height="720" loading="lazy">`;
+const shot = (id, alt) => `<img src="${asset(`img/x/${id}.webp`)}" alt="${esc(alt)}" width="800" height="780" loading="lazy">`;
 const alts = { keychains: 'Hand holding a car key with a carbon fiber and red leather keychain', hooks: 'Bags hanging from leather hooks behind a car seat', fresheners: 'Leather air fresheners in 4 colors on the vents of a dashboard', visor: 'Glasses clip on a car sun visor', frames: 'Three carbon fiber plate frames side by side' };
 
 export const home = () => {
@@ -22,12 +23,12 @@ export const home = () => {
     ['Leather and metal', 'Genuine leather and alloy metal', 'Depends on the make', 'Black']
   ].map(r => { const l = products.filter(p => p.t === 'keychains' && p.fin === r[0]); return { r, l, p: l.find(p => p.makes.includes(d) && p.lea !== 'Black') || l.find(p => p.makes.includes(d)) || l[0] }; });
   const groups = [['car', 'Cars'], ['moto', 'Motorcycles'], ['wheel', 'Wheels and tuning'], ['tire', 'Tires']];
-  const tile = k => { const t = typeByKey[k], l = byPop(ofType(k)), p = l.find(x => x.cut) || l[0]; return `<li class="tl tl-${k}${t.shot ? ' tl-photo' : ''}"><a href="${url(`/${t.page}/`)}"><span class="tl-img"${t.shot ? '' : ` data-type="${k}"`}>${t.shot ? big(t.shot, alts[k]) : cut(p.cut || p.im[0], t.n)}</span><span class="tl-t"><b>${t.n}</b><span class="tl-p">${l.length > 1 ? 'From ' : ''}${money(from(l))}</span><span class="tl-d">${t.pitch}</span></span></a></li>`; };
+  const tile = k => { const t = typeByKey[k], l = byPop(ofType(k)), p = l.find(x => x.cut) || l[0]; return `<li class="tl tl-${k}${t.shot ? ' tl-photo' : ''}"><a href="${url(`/${t.page}/`)}"><span class="tl-img"${t.shot ? '' : ` data-type="${k}"`}>${t.shot ? shot(t.shot, alts[k]) : cut(p.cut || p.im[0], t.n)}</span><span class="tl-t"><b>${t.n}</b><span class="tl-p">${l.length > 1 ? 'From ' : ''}${money(from(l))}</span><span class="tl-d">${t.pitch}</span></span></a></li>`; };
   return `
 <section class="hero"><div class="wrap hero-in">
 <div class="hero-t">
 <h1>Car accessories with your make on them</h1>
-<p class="lead">Choose your make. We show you the caps, keychains, plate frames and more that carry its badge.</p>
+<p class="lead">Carbon fiber, leather and aluminum, with the badge of the car you drive. From ${money(from(products))}, with free worldwide shipping.</p>
 <div class="picker"><label for="hero-make">What do you drive?</label><select id="hero-make" class="js-make-select">${makeOptions(d)}</select>
 <a class="btn btn-big js-hero-cta" href="${murl(d)}">Shop all ${m.c} ${esc(m.n)} products</a></div>
 <div class="quick" role="group" aria-label="Popular makes">${quick.map(q => `<button type="button" data-make="${q}" aria-pressed="${q === d}">${plate(makeBySlug.get(q).n)}</button>`).join('')}</div>
@@ -37,6 +38,11 @@ export const home = () => {
 
 <section class="wrap kinds" aria-labelledby="kinds-h"><h2 id="kinds-h">What we sell</h2>
 <ul class="tls">${['caps', 'keychains', 'frames', 'fresheners', 'hooks', 'visor', 'bolts', 'ashtrays', 'pads', 'stickers'].map(tile).join('')}</ul></section>
+
+<section class="mat" aria-labelledby="mat-h"><div class="wrap"><h2 id="mat-h">Look at the material</h2>
+<div class="mat-g"><a class="mat-1" href="${url('/buy-license-plate-frames/')}">${shot(6632, 'Close-up of the carbon fiber weave on a plate frame')}<span><b>Carbon fiber</b>Our plate frames are 100% carbon fiber, with a clear coat that protects them from the sun.</span></a>
+<a href="${url('/buy-premium-car-keychains/')}#fin=${encodeURIComponent('Carbon fiber and leather')}">${shot(5126, 'Carbon fiber and red leather keychain next to a car key')}<span><b>Leather</b>Genuine leather with a stitched edge, behind a carbon fiber plate.</span></a>
+<a href="${url('/buy-sunglasses-clip-holder/')}">${shot(2836, 'Glasses holder with a metal plate and red stitching')}<span><b>Aluminum</b>A metal plate with the badge on it, on a glasses holder with red stitching.</span></a></div></div></section>
 
 <section class="pop"><div class="wrap"><div class="sec-top"><h2>Most popular right now</h2><a class="btn-line" href="${url('/shop/')}">See all ${products.length} products</a></div>
 <div class="pop-g"><article class="pop-1"><a class="pop-img" href="${purl(top)}">${big(top.im[0], top.sn)}</a><div><h3><a href="${purl(top)}">${esc(top.sn)}</a></h3><p>${typeByKey[top.t].pitch} You get 5 caps: 4 for the wheels and 1 spare.</p><p class="price">${money(top.p)}</p>${buyBtn(top, 'btn btn-big')}</div></article>
@@ -74,7 +80,7 @@ ${builder('')}
 <details><summary>What if I need help?</summary><p>Write to <a href="mailto:${site.email}">${site.email}</a>. We usually answer within 24 hours.</p></details></div></div>
 <div class="ask-s"><h3>When will it arrive?</h3><p>We need 2 to 4 working days to prepare your order. Then delivery takes about:</p>${deliveryTable()}</div></section>
 
-<section class="logo-b"><div class="wrap logo-in"><div><h2>Put your own logo on it</h2><p>Do you run a club, a garage or a car brand? We can make valve caps and keychains with your logo. Bigger orders cost less per piece.</p></div><a class="btn btn-big" href="${url('/contact-us/')}">Ask for a price</a></div></section>
+<section class="logo-b"><div class="wrap logo-in">${shot(5137, 'Laser engraving a badge on a braided leather keychain')}<div><h2>Put your own logo on it</h2><p>Do you run a club, a garage or a car brand? We can make valve caps and keychains with your logo. Bigger orders cost less per piece.</p><a class="btn btn-big" href="${url('/contact-us/')}">Ask for a price</a></div></div></section>
 
 <section class="wrap makes" id="makes" aria-labelledby="makes-h">
 <div class="makes-top"><h2 id="makes-h">Find your make</h2><div class="field"><label for="make-filter">Type a make</label><input id="make-filter" class="js-make-filter" type="text" autocomplete="off"></div></div>

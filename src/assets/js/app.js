@@ -36,7 +36,7 @@
   };
   const showMake = m => { // home page: everything on it changes to the chosen make
     const mk = M.get(m); if (!mk) return;
-    const L = $('.js-lay'); if (L) L.innerHTML = lay(m);
+    const L = $('.js-lay'); if (L) { L.innerHTML = lay(m); L.firstElementChild.classList.add('swap'); }
     const s = $('.js-make-select'); if (s) s.value = m;
     const c = $('.js-hero-cta'); if (c) { c.href = link('product-tag/' + m + '/'); c.textContent = mk.c === 1 ? `Shop 1 ${mk.n} product` : `Shop all ${mk.c} ${m === 'other-brands' ? 'designs' : mk.n + ' products'}`; }
     $$('.quick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.make === m));

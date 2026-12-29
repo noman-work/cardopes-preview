@@ -78,6 +78,7 @@ export const page = ({ title, desc = '', body, cls = '', make = '', root }) => `
 <link rel="icon" href="${asset('img/icon.svg')}" type="image/svg+xml">
 ${SERVER ? `<link rel="preload" href="${asset('fonts/barlow-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>` : ''}
 <link rel="stylesheet" href="${asset('css/site.css') + V}">
+<script>/* soft change between pages, on a web address only */if(/^http/.test(location.protocol)&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.head.insertAdjacentHTML('beforeend','<style>@view-transition{navigation:auto}</style>')</script>
 </head>
 <body class="${cls}"${make ? ` data-page-make="${make}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
