@@ -98,7 +98,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ink);width:1.150rem;he
 .quick{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.250rem}
 .quick button{background:none;border:0;padding:0;border-radius:5px}
 .quick .plate{background:transparent;padding:.55em .65em .5em}
-.quick button:hover .plate{background:#fff}
+.quick button:not([aria-pressed=true]):hover .plate{background:#fff}
 .quick [aria-pressed=true] .plate{background:var(--ink);color:#fff}
 
 /* the set laid out around the plate */
