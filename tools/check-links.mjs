@@ -1,0 +1,9 @@
+// Checks every link, image, script and #anchor in site/. Usage: node tools/check-links.mjs
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+const root = resolve(import.meta.dirname, '../site'); const files = [];
+const walk = d => readdirSync(d, { withFileTypes: true }).forEach(e => e.isDirectory() ? e.name !== 'assets' && walk(join(d, e.name)) : e.name.endsWith('.html') && files.push(join(d, e.name))); walk(root);
+const html = new Map(files.map(f => [f, readFileSync(f, 'utf8')])); const ids = new Map(); const bad = []; let n = 0; const ex = new Map(); const ok = f => { if (!ex.has(f)) ex.set(f, existsSync(f) && statSync(f).isFile()); return ex.get(f); };
+for (const [f, h] of html) { const l = [...h.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]); ids.set(f, new Set(l)); if (new Set(l).size !== l.length) bad.push([f, 'same id twice: ' + l.filter((x, i) => l.indexOf(x) !== i)]); if ((h.match(/<h1[\s>]/g) || []).length !== 1 && !h.includes('http-equiv="refresh"')) bad.push([f, 'h1 count']); for (const m of h.matchAll(/<img(?![^>]*\salt=)[^>]*>/g)) bad.push([f, 'no alt ' + m[0]]); if (/undefined|NaN|\[object/.test(h)) bad.push([f, 'undefined text']); }
+for (const [f, h] of html) for (const m of h.matchAll(/\s(?:href|src|value)="([^"]*)"/g)) { const u = m[1]; if (/^(https?:|mailto:|tel:|data:)/.test(u) || (m[0].includes('value=') && !u.includes('/index.html'))) continue; n++; const [p, a] = u.split('#'); const t = p ? resolve(dirname(f), decodeURIComponent(p)) : f; if (!ok(t)) bad.push([f, 'missing ' + u]); else if (a && !a.includes('=') && html.has(t) && !ids.get(t).has(a)) bad.push([f, 'no anchor ' + u]); }
+console.log(`${files.length} pages, ${n} links and files checked, ${bad.length} problems`); bad.slice(0, 40).forEach(b => console.log(b[0].replace(root, ''), b[1])); process.exitCode = bad.length ? 1 : 0;

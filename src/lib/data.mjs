@@ -1,0 +1,22 @@
+// Loads the source data once and prepares lookups used by every page.
+import { readFileSync } from 'node:fs';
+const read = f => JSON.parse(readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
+export const products = read('products.json');
+export const makes = read('makes.json');
+export const sets = read('make-sets.json');
+export const content = read('content.json');
+export const tags = read('tags.json');
+export const cutSize = read('cutout-sizes.json');
+export const site = read('site.json');
+export const byId = new Map(products.map(p => [p.id, p]));
+export const bySlug = new Map(products.map(p => [p.slug, p]));
+export const makeBySlug = new Map(makes.map(m => [m.s, m]));
+export const types = site.types;
+export const typeByKey = Object.fromEntries(types.map(t => [t.k, t]));
+export const money = c => '$' + (c / 100).toFixed(2);
+export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const priceText = p => p.pmax > p.p ? `${money(p.p)} to ${money(p.pmax)}` : money(p.p);
+export const ofType = k => products.filter(p => p.t === k);
+export const from = list => Math.min(...list.map(p => p.p));
+export const setFor = m => (sets[m] ? Object.entries(sets[m]) : []).map(([t, id]) => [t, byId.get(id)]);
+export const inStock = p => p.s && (!p.vars.length || p.vars.some(v => v.s));

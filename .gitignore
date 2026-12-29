@@ -1,0 +1,5 @@
+.DS_Store
+dist-server/
+# Private notes about the client. Keep them on this computer.
+research/
+site/

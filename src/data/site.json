@@ -1,0 +1,34 @@
+{
+  "name": "Cardopes",
+  "defaultMake": "porsche",
+  "email": "support@cardopes.com",
+  "phone": "852-94732232",
+  "address": ["Flat G1 35/F, Legend Tower", "7 Shing Yip Street, Kwun Tong", "Kowloon, Hong Kong"],
+  "facebook": "https://www.facebook.com/Cardopes-103289855275366",
+  "instagram": "https://www.instagram.com/cardopes/",
+  "types": [
+    {"k":"caps","n":"Tire valve caps","one":"valve caps","page":"tire-valve-caps","cat":"tire-valve-caps","where":"out","use":"Screw onto the valve on each wheel","intro":"Aluminum caps with a rubber O-ring inside. Each set has 5 caps, so you keep a spare. Choose your make first, then the finish."},
+    {"k":"frames","n":"License plate frames","one":"plate frame","page":"buy-license-plate-frames","cat":"license-plate-frame","where":"out","use":"Go around a US or Canadian plate","intro":"Carbon fiber frames for standard US and Canadian plates. Most have 4 screw holes. The Tesla and Range Rover frames also come with 2."},
+    {"k":"bolts","n":"License plate bolts","one":"plate bolts","page":"license-plate-car-bolt","cat":"bolts","where":"out","use":"Hold the plate and cover the screws","intro":"Aluminum bolts with a 20 mm badge, in black or silver. A set has 4 bolts, apart from the KTM set, which has 2."},
+    {"k":"stickers","n":"Stickers","one":"sticker","page":"buy-stickers","cat":"stickers","where":"out","use":"Vinyl decals for flat, smooth surfaces","intro":"We list 1 sticker set at the moment: 2 waterproof Advan decals for the inside or outside of the car."},
+    {"k":"visor","n":"Sunglass visor clips","one":"visor clip","page":"buy-sunglasses-clip-holder","cat":"sunglass-holder","where":"in","use":"Keep glasses on the sun visor","intro":"Clips that hold your sunglasses on the sun visor. Pick a slim plastic and alloy clip, or a stitched holder with a metal plate."},
+    {"k":"fresheners","n":"Vent air fresheners","one":"air freshener","page":"car-air-freshener","cat":"car-air-freshener","where":"in","use":"Clip to an air vent, with 3 scents","intro":"Leather vent clips in blue, milky white, orange or red. Each one comes with 3 scented refills. You can also buy refills in packs of 10."},
+    {"k":"ashtrays","n":"LED ashtrays","one":"LED ashtray","page":"led-ashtray","cat":"ashtray","where":"in","use":"Sit in a cup holder and light up when open","intro":"Aluminum ashtrays, 65 x 105 mm, made to sit in a cup holder. The light comes on when you open the lid."},
+    {"k":"hooks","n":"Headrest hooks","one":"headrest hook","page":"buy-car-headrest-hooks","cat":"headrest-hooks","where":"in","use":"Hang bags behind the front seats","intro":"Hooks for the front headrests, to keep bags off the seats and floor. Choose a single or double hook, black or grey, 1 or 2 pieces."},
+    {"k":"pads","n":"Seat belt pads","one":"seat belt pads","page":"buy-seat-belt-pad","cat":"seat-belt-pad","where":"in","use":"Soften the belt on your shoulder","intro":"A pair of soft pads that close around the belt with Velcro. They come in 5 colors."},
+    {"k":"keychains","n":"Keychains","one":"keychain","page":"buy-premium-car-keychains","cat":"keychain","where":"key","use":"Carbon fiber, leather or metal","intro":"Carbon fiber, leather, braided leather and metal keychains. Choose your make, then the material."}
+  ],
+  "collections": {
+    "buy-license-plate-frames-audi": {"n":"Audi license plate frames","ids":"cat:audi-license-plate-frames","intro":"Carbon fiber plate frames for Audi Sport, RS and S Line. They fit standard US and Canadian plates."},
+    "buy-ducati-keychain": {"n":"Ducati keychains","ids":"tag:ducati-keychain","intro":"Carbon fiber keychains with the Ducati badge, with black or red leather."},
+    "buy-honda-civic-keychain": {"n":"Honda and Civic keychains","ids":"tag:honda-civic-keychain","intro":"Keychains for Honda cars and bikes, including the Civic Type R."},
+    "buy-aesthetic-car-keychains": {"n":"Aesthetic car keychains","ids":"tag:aesthetic-car-keychains","intro":"Keychains picked for how they look: carbon fiber, stitched leather and braided straps."},
+    "luxury-keychain-for-car": {"n":"Luxury car keychains","ids":"tag:luxury-keychain-for-car","intro":"Carbon fiber and leather keychains from our range, picked as gifts."},
+    "metal-car-keychain": {"n":"Metal car keychains","ids":"tag:metal-car-keychain","intro":"Keychains with a solid metal body or a metal plate."},
+    "vintage-car-keychains": {"n":"Vintage style car keychains","ids":"tag:vintage-car-keychains","intro":"Leather and metal keychains with a classic look."},
+    "buy-car-keychains-for-women": {"n":"Car keychains for women","ids":"content","intro":"Our picks from the keychain range. Every one also comes in other makes."},
+    "christmas-car-accessories": {"n":"Christmas car accessories","ids":"content","intro":"Gift ideas from every part of the range. Check the delivery times for your country before you order."}
+  },
+  "delivery": [["Asia","3 to 7"],["Europe","8 to 14"],["United States","10 to 16"],["Australia","12 to 15"],["Canada","12 to 18"]],
+  "guides": ["are-tire-valve-caps-necessary","license-plate-frame-laws-2026-guide","real-carbon-fiber-keychain-vs-faux","are-metal-tire-valve-caps-bad"]
+}
